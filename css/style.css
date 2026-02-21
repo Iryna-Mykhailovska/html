@@ -1,0 +1,85 @@
+@import url('./reset.css');
+@import url('./vars.css');
+
+* {
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    padding-left: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: var(--main-text-color);
+}
+
+html,
+body {
+    font-family: var(--main-font-family);
+    font-size: var(--main-font-size);
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.nav {
+    border-bottom: 1px solid #828282;
+    padding: 28px 15px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0;
+}
+
+.menu__link {
+    text-decoration: none;
+    color: #828282;
+    transition: all 0.3s;
+}
+
+.menu__link:hover {
+    color: #070707;
+}
+
+.menu__item {
+    position: relative;
+}
+.submenu {
+    display: none;      /* Скрываем по умолчанию */
+    position: absolute; /* Чтобы не раздвигало шапку */
+    top: 100%;          /* Сразу под родительским элементом */
+    left: 0;
+    background-color: #fff;
+    min-width: 200px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    list-style: none;
+    padding: 0;
+    z-index: 100;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+}
+
+.submenu li a:hover {
+    background-color: #f1f1f1;
+}
+
+/* ГЛАВНОЕ: Показываем меню при наведении */
+.menu__item:hover .submenu {
+    display: block;
+}
